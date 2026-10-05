@@ -1,0 +1,42 @@
+# Local credentials and overrides
+.env
+.env.*
+!.env.example
+*.secret.json
+configs/*.local.json
+user_data/config.json
+user_data/config*.json
+
+# Python environments and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local market data, models, and runtime state
+data/
+user_data/data/
+user_data/snapshots/
+user_data/models/
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/logs/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+reports/runs/
+
+# Local editor/OS artifacts
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

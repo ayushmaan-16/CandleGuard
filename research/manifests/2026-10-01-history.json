@@ -1,0 +1,56 @@
+{
+  "purpose": "Frozen Binance spot OHLCV source and predeclared research window",
+  "exchange": "binance",
+  "market": "spot",
+  "timeframe": "1h",
+  "source": "Binance public spot OHLCV via Freqtrade/CCXT",
+  "download_completed_at_utc_approx": "2026-10-01T12:36:16Z",
+  "download_command": "docker compose run --rm freqtrade download-data --config /freqtrade/configs/dry_run.example.json --timerange 20220101-20260924 --timeframes 1h --prepend",
+  "runtime": {
+    "freqtrade": "2026.9",
+    "image": "freqtradeorg/freqtrade@sha256:9d67afb8eb5f4e1210f4fb067efcbd5e005bd4f1c27f6f3888b8b9fc7f9b5199"
+  },
+  "raw_snapshot": "user_data/snapshots/2026-10-01-history/binance",
+  "local_audit_reports": [
+    "user_data/snapshots/2026-10-01-history/raw-audit.json",
+    "user_data/snapshots/2026-10-01-history/research-window-audit.json"
+  ],
+  "raw_coverage_utc": {
+    "first_open": "2022-01-01T00:00:00Z",
+    "last_open": "2026-10-01T11:00:00Z"
+  },
+  "raw_audit": {
+    "status": "fail_known_gap",
+    "missing_open_utc": "2023-03-24T13:00:00Z",
+    "affected_pairs": ["BTC/USDT", "ETH/USDT"],
+    "explanation": "Binance temporarily halted spot trading and announced resumption at 2023-03-24 14:00 UTC; the missing hour is not synthesized.",
+    "source_url": "https://www.binance.com/en/support/announcement/detail/813a31506e9f478ea8c1058b425df87a"
+  },
+  "research_window": {
+    "start_utc_inclusive": "2023-04-01T00:00:00Z",
+    "end_utc_exclusive": "2026-10-01T00:00:00Z",
+    "audit_status": "pass",
+    "development_start_utc_inclusive": "2023-04-01T00:00:00Z",
+    "development_end_utc_exclusive": "2026-04-01T00:00:00Z",
+    "final_holdout_start_utc_inclusive": "2026-04-01T00:00:00Z",
+    "final_holdout_end_utc_exclusive": "2026-10-01T00:00:00Z",
+    "note": "Do not use the final holdout for feature, horizon, model, or threshold selection. Chronological development folds and label purges will be fixed in Phase 3."
+  },
+  "files": [
+    {
+      "pair": "BTC/USDT",
+      "file": "user_data/snapshots/2026-10-01-history/binance/BTC_USDT-1h.feather",
+      "raw_rows": 41627,
+      "research_window_rows": 30696,
+      "sha256": "0df7d63a6f7b80e3a5e4cb89359e9d28d227bc19580f25a419ee46b14d14a176"
+    },
+    {
+      "pair": "ETH/USDT",
+      "file": "user_data/snapshots/2026-10-01-history/binance/ETH_USDT-1h.feather",
+      "raw_rows": 41627,
+      "research_window_rows": 30696,
+      "sha256": "9964c4752f1c4bab551c7fab9b62c7504894041fcf9e48853f49e781e673eec1"
+    }
+  ],
+  "audit_command": "docker compose run --rm --entrypoint python freqtrade /freqtrade/research/validate_candles.py --data-dir /freqtrade/user_data/snapshots/2026-10-01-history/binance --start-utc 2023-04-01 --end-utc 2026-10-01"
+}

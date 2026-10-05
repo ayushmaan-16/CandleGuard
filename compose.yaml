@@ -1,0 +1,11 @@
+services:
+  freqtrade:
+    # Freqtrade 2026.9, resolved from the official stable image on 2026-10-01.
+    image: freqtradeorg/freqtrade@sha256:9d67afb8eb5f4e1210f4fb067efcbd5e005bd4f1c27f6f3888b8b9fc7f9b5199
+    volumes:
+      - ./user_data:/freqtrade/user_data
+      - ./configs:/freqtrade/configs:ro
+      - ./research:/freqtrade/research:ro
+      - ./tests:/freqtrade/tests:ro
+    # CLI-only bootstrap. No trading service starts with `docker compose up`.
+    command: ["--version"]

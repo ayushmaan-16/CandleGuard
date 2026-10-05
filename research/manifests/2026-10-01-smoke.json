@@ -1,0 +1,37 @@
+{
+  "purpose": "Local runtime and data-quality smoke test; not a model-training dataset",
+  "exchange": "binance",
+  "market": "spot",
+  "timeframe": "1h",
+  "downloaded_at_utc": "2026-10-01T10:57:01Z",
+  "download_command": "docker compose run --rm freqtrade download-data --config /freqtrade/configs/dry_run.example.json --days 7 --timeframes 1h",
+  "runtime": {
+    "freqtrade": "2026.9",
+    "ccxt": "4.5.84",
+    "image": "freqtradeorg/freqtrade@sha256:9d67afb8eb5f4e1210f4fb067efcbd5e005bd4f1c27f6f3888b8b9fc7f9b5199"
+  },
+  "source": "Binance public spot OHLCV via Freqtrade/CCXT",
+  "data_files": [
+    {
+      "pair": "BTC/USDT",
+      "local_file": "user_data/data/binance/BTC_USDT-1h.feather",
+      "rows": 178,
+      "first_open_utc": "2026-09-24T00:00:00Z",
+      "last_open_utc": "2026-10-01T09:00:00Z",
+      "sha256": "b34ecc94d0db88b31da19a72347d02e0d48a31ccc0f1fc3ab5bb19f423397df5"
+    },
+    {
+      "pair": "ETH/USDT",
+      "local_file": "user_data/data/binance/ETH_USDT-1h.feather",
+      "rows": 178,
+      "first_open_utc": "2026-09-24T00:00:00Z",
+      "last_open_utc": "2026-10-01T09:00:00Z",
+      "sha256": "e51f9e4e0c68cd0a57701291e163134ac5d624d20a62bd6671bff0960a54a3c9"
+    }
+  ],
+  "validation": {
+    "result": "pass",
+    "checked_at_utc": "2026-10-01T10:58:54Z",
+    "checks": ["hour_alignment", "strict_order", "unique_timestamps", "consecutive_hours", "complete_last_candle", "positive_finite_prices", "nonnegative_finite_volume", "ohlc_consistency"]
+  }
+}

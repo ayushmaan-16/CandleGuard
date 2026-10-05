@@ -1,0 +1,83 @@
+{
+  "purpose": "Development-period non-ML benchmark ledger; no final-holdout strategy results",
+  "data_manifest": "research/manifests/2026-10-01-history.json",
+  "data_dir": "user_data/data/binance-research-2023-2026",
+  "timerange_utc": "20230401-20260401",
+  "effective_backtest_start_utc": "2023-04-03T02:00:00Z",
+  "backtest_end_utc": "2026-04-01T00:00:00Z",
+  "runtime": "Freqtrade 2026.9 pinned in compose.yaml",
+  "starting_wallet_usdt": 1000,
+  "market": "Binance spot BTC/USDT and ETH/USDT",
+  "order_assumption": "market orders at Freqtrade candle-backtest prices; actual spread, slippage, partial fills, and latency unmeasured",
+  "results": [
+    {
+      "name": "cash",
+      "return_pct": 0,
+      "trades": 0,
+      "assumption": "No interest or currency conversion"
+    },
+    {
+      "name": "sma_20_50",
+      "strategy": "SmaCrossBaseline",
+      "stake_usdt_per_trade": 100,
+      "fee_per_side": 0.001,
+      "trades": 623,
+      "return_pct": -1.303197195,
+      "max_wallet_drawdown_pct": 12.67,
+      "total_trade_volume_usdt": 124533.109046746,
+      "mean_invested_usdt": 103.109853858989,
+      "export": "user_data/backtest_results/baseline-dev-2026-10-01_12-50-29.zip",
+      "export_sha256": "f318f1ddd7802f60880cca75548dc7c0c2f5c7a0ca5cf18e402ebc3ae4066738"
+    },
+    {
+      "name": "sma_20_50_effective_cost_stress",
+      "strategy": "SmaCrossBaseline",
+      "stake_usdt_per_trade": 100,
+      "effective_cost_per_side": 0.002,
+      "trades": 623,
+      "return_pct": -13.74406722,
+      "max_wallet_drawdown_pct": 18.83,
+      "export": "user_data/backtest_results/baseline-dev-stress-2026-10-01_12-51-37.zip",
+      "export_sha256": "5e355823fb21cc0f7cb24d890a0f01ca416d87232ba429068b75428cbb4191b8"
+    },
+    {
+      "name": "buy_hold_average_exposure_matched",
+      "strategy": "BuyAndHoldBenchmark",
+      "stake_usdt_per_pair": 51.55,
+      "fee_per_side": 0.001,
+      "trades": 2,
+      "return_pct": 8.433164424,
+      "max_wallet_drawdown_pct": 15.84,
+      "export": "user_data/backtest_results/buyhold-exposure-matched-2026-10-05_11-59-11.zip",
+      "export_sha256": "a6c82e7ecf63ef729e672516d9b0ecc3c4c1aa80fad4ef7a7afed8fccc3973b2"
+    },
+    {
+      "name": "buy_hold_same_initial_stakes",
+      "strategy": "BuyAndHoldBenchmark",
+      "stake_usdt_per_pair": 100,
+      "fee_per_side": 0.001,
+      "trades": 2,
+      "return_pct": 16.406160595,
+      "max_wallet_drawdown_pct": 25.69,
+      "export": "user_data/backtest_results/buyhold-matched-2026-10-05_11-57-18.zip",
+      "export_sha256": "34517469120d410c8ca356a6d2c2328d706b82fd2517451d80af6603b85a5c6e"
+    },
+    {
+      "name": "buy_hold_high_exposure",
+      "strategy": "BuyAndHoldBenchmark",
+      "stake_usdt_per_pair": 494,
+      "fee_per_side": 0.001,
+      "trades": 2,
+      "return_pct": 81.194668459,
+      "max_wallet_drawdown_pct": 54.09,
+      "export": "user_data/backtest_results/buyhold-high-exposure-2026-10-05_11-57-16.zip",
+      "export_sha256": "78bca177c38e64fe8c9285534800fd384069f07d5d89442899c7b5d92741da8e"
+    }
+  ],
+  "notes": [
+    "Average-dollar exposure matching does not match drawdown or timing risk.",
+    "Wallet drawdowns include unrealized P&L; closed-trade drawdown is misleading for a two-trade hold.",
+    "The high-exposure hold exceeds the SMA strategy's 200 USDT maximum initial stake.",
+    "All export files are local and Git-ignored; preserve them with the frozen candle snapshot for exact replay."
+  ]
+}
